@@ -1,0 +1,81 @@
+{
+  "name": "${app_name}",
+  "root": "${project_root}/${app_name}",
+  "sourceRoot": "${project_root}/${app_name}/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/rspack:rspack",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "target": "web",
+        "outputPath": "dist/${project_root}/${app_name}",
+        "main": "${project_root}/${app_name}/src/main.tsx",
+        "tsConfig": "${project_root}/${app_name}/tsconfig.app.json",
+        "rspackConfig": "${project_root}/${app_name}/rspack.config.mjs",
+        "assets": [
+          "${project_root}/${app_name}/src/assets"
+        ]
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production",
+          "optimization": true,
+          "sourceMap": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/rspack:dev-server",
+      "options": {
+        "buildTarget": "${app_name}:build",
+        "hmr": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "${app_name}:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "${app_name}:build:production"
+        }
+      }
+    },
+     "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "${app_name}:build",
+        "spa": true
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "${project_root}/${app_name}"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}/${app_name}"],
+      "options": {
+        "jestConfig": "${project_root}/${app_name}/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      }
+    }
+  },
+  "tags": ["scope:${scope}"]
+}

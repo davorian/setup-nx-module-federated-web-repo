@@ -1,0 +1,56 @@
+{
+  "name": "${app_name}",
+  "root": "${project_root}/${app_name}",
+  "sourceRoot": "${project_root}/${app_name}/src",
+  "projectType": "${app_type}",
+  "targets": {
+    "build-ios": {
+          "executor": "@nx/react-native:build-ios",
+          "options": {}
+    },
+    "bundle-ios": {
+          "executor": "@nx/react-native:bundle-ios",
+          "options": {}
+        },
+        "run-ios": {
+            "executor": "@nx/react-native:run-ios",
+           "options": {}
+        },
+    "build-android": {
+      "executor": "@nx/react-native:build-android",
+      "options": {}
+    },
+    "bundle-android": {
+      "executor": "@nx/react-native:bundle-android",
+      "options": {}
+    },
+    "run-android": {
+      "executor": "@nx/react-native:run-android",
+      "options": {}
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"],
+      "options": {
+        "lintFilePatterns": [
+          "${project_root}/${app_name}"
+        ]
+      }
+    },
+    "test": {
+        "executor": "@nx/jest:jest",
+        "outputs": ["{workspaceRoot}/coverage/${project_root}/${app_name}"],
+         "options": {
+            "jestConfig": "${project_root}/${app_name}/jest.config.ts",
+             "passWithNoTests": true
+          },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "codeCoverage": true
+          }
+         }
+   }
+  },
+  "tags": ["scope:${scope}"]
+}

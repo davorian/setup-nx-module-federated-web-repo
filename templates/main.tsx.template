@@ -1,0 +1,6 @@
+// main.tsx.template
+$imports
+
+$init_call
+
+import('./bootstrap');
